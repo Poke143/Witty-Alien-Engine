@@ -1,0 +1,13 @@
+
+cmake_minimum_required(VERSION 3.22)
+project(WittyAlien LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+add_executable(wittyalien native/wittyalien.cpp)
+set_target_properties(wittyalien PROPERTIES OUTPUT_NAME "libwittyalien.so")
+if(ANDROID)
+  target_compile_options(wittyalien PRIVATE -O3 -fPIE)
+  target_link_options(wittyalien PRIVATE -pie)
+else()
+  target_compile_options(wittyalien PRIVATE -O2 -Wall -Wextra)
+endif()
