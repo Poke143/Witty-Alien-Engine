@@ -1,0 +1,20 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.wittyalien.engine'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.wittyalien.engine'
+        minSdk 23
+        targetSdk 28
+        versionCode 1
+        versionName '0.7'
+    }
+}
+
+dependencies {
+    implementation project(':chessEngineSupportLibrary')
+}
