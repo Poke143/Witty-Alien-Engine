@@ -1,0 +1,1 @@
+ChessEngineSupportLibrary implementation adapted from gkalab/chessenginesupport-androidlib, Apache-2.0 licensed. Provider discovery manifest and enginelist format follow that repository's StockfishChessEngine example.
