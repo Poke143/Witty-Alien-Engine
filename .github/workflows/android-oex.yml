@@ -44,7 +44,26 @@ jobs:
         run: |
           mkdir -p android-oex/app/src/main/jniLibs/arm64-v8a
           cp build-android/libwittyalien.so android-oex/app/src/main/jniLibs/arm64-v8a/
-
+          
+      - name: Download OEX support library
+        run: |
+          git clone --depth 1 https://github.com/gkalab/chessenginesupport-androidlib.git /tmp/oex-library
+          mkdir -p android-oex/chessEngineSupportLibrary
+          cp -R /tmp/oex-library/ChessEngineSupportLibrary/chessEngineSupportLibrary/. android-oex/chessEngineSupportLibrary/
+          cat > android-oex/chessEngineSupportLibrary/build.gradle <<'EOF'
+          plugins {
+              id 'com.android.library'
+          }
+          android {
+              namespace 'com.kalab.chess.enginesupport'
+              compileSdk 35
+              defaultConfig {
+                  minSdk 14
+                  targetSdk 28
+              }
+          }
+          EOF
+          
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
