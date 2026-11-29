@@ -22,8 +22,8 @@ jobs:
           java-version: '17'
 
       - name: Setup Android
-        uses: android-actions/setup-android@v3
-
+        uses: android-actions/setup-android@v4
+        
       - name: Install Android tools
         run: |
           sdkmanager "platforms;android-35"
