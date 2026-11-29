@@ -1,0 +1,8 @@
+
+<?xml version="1.0" encoding="utf-8"?>
+<enginelist>
+    <engine
+        name="Witty Alien Engine"
+        filename="libwittyalien.so"
+        target="arm64-v8a" />
+</enginelist>
